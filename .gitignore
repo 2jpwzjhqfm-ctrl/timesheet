@@ -1,0 +1,17 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.pyc
+
+# База данных с данными
+data/*.db
+
+# Настройки VS Code
+.vscode/
+
+# Служебные файлы ОС
+Thumbs.db
+.DS_Store
