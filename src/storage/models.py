@@ -160,3 +160,28 @@ def add_absence(employee_id: int, date_from: str, date_to: str, reason: str) -> 
     absence_id = cur.lastrowid
     conn.close()
     return absence_id
+def get_employee_by_user(user: Optional[dict]):
+    """Возвращает сотрудника, привязанного к учётной записи, или None."""
+    if user is None or user.get("employee_id") is None:
+        return None
+    conn = get_connection()
+    row = conn.execute(
+        "SELECT * FROM employees WHERE id = ?", (user["employee_id"],)
+    ).fetchone()
+    conn.close()
+    return dict(row) if row else None
+
+
+def get_open_mark(employee_id: int):
+    """Возвращает последнюю незакрытую отметку сотрудника или None."""
+    conn = get_connection()
+    row = conn.execute(
+        """
+        SELECT * FROM marks
+        WHERE employee_id = ? AND check_out IS NULL
+        ORDER BY id DESC LIMIT 1
+        """,
+        (employee_id,),
+    ).fetchone()
+    conn.close()
+    return dict(row) if row else None

@@ -5,6 +5,7 @@ from tkinter import messagebox
 from src.ui.employees_window import EmployeesWindow
 from src.auth import login
 from src.ui.departments_window import DepartmentsWindow
+from src.ui.check_in_out_window import CheckInOutWindow
 
 BG_COLOR = "#2b2b2b"
 FG_COLOR = "#f2f2f2"
@@ -56,7 +57,8 @@ class MainWindow:
         messagebox.showinfo("В разработке", "Личный табель скоро появится.")
 
     def on_check_in_out(self) -> None:
-        messagebox.showinfo("В разработке", "Отметка времени скоро появится.")
+        """Открывает окно отметки прихода и ухода."""
+        CheckInOutWindow(self.root)
 
     def on_departments(self) -> None:
         """Открывает окно управления отделами."""
