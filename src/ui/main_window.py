@@ -2,8 +2,9 @@
 
 import tkinter as tk
 from tkinter import messagebox
-
+from src.ui.employees_window import EmployeesWindow
 from src.auth import login
+from src.ui.departments_window import DepartmentsWindow
 
 BG_COLOR = "#2b2b2b"
 FG_COLOR = "#f2f2f2"
@@ -32,6 +33,7 @@ class MainWindow:
         if self.role == "admin":
             self._add_button("Сотрудники", self.on_employees)
             self._add_button("Табель (все сотрудники)", self.on_all_timesheet)
+            self._add_button("Отделы", self.on_departments)
         else:
             self._add_button("Мой табель", self.on_my_timesheet)
             self._add_button("Отметить приход/уход", self.on_check_in_out)
@@ -44,7 +46,8 @@ class MainWindow:
         ).pack(pady=6)
 
     def on_employees(self) -> None:
-        messagebox.showinfo("В разработке", "Раздел «Сотрудники» скоро появится.")
+        """Открывает окно управления сотрудниками."""
+        EmployeesWindow(self.root)
 
     def on_all_timesheet(self) -> None:
         messagebox.showinfo("В разработке", "Общий табель скоро появится.")
@@ -54,6 +57,10 @@ class MainWindow:
 
     def on_check_in_out(self) -> None:
         messagebox.showinfo("В разработке", "Отметка времени скоро появится.")
+
+    def on_departments(self) -> None:
+        """Открывает окно управления отделами."""
+        DepartmentsWindow(self.root)
 
     def on_logout(self) -> None:
         login.current_user = None
