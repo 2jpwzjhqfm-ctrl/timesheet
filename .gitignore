@@ -15,3 +15,4 @@ data/*.db
 # Служебные файлы ОС
 Thumbs.db
 .DS_Store
+.pytest_cache/
