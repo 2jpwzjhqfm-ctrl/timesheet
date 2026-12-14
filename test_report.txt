@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/homebrew/opt/python@3.12/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/doca/Desktop/timesheet
+collecting ... collected 10 items
+
+tests/test_auth.py::test_login_success PASSED                            [ 10%]
+tests/test_auth.py::test_login_wrong_password PASSED                     [ 20%]
+tests/test_auth.py::test_login_unknown_user PASSED                       [ 30%]
+tests/test_auth.py::test_logout PASSED                                   [ 40%]
+tests/test_marks.py::test_calc_hours_full_day PASSED                     [ 50%]
+tests/test_marks.py::test_calc_hours_partial PASSED                      [ 60%]
+tests/test_marks.py::test_calc_hours_open_mark PASSED                    [ 70%]
+tests/test_marks.py::test_check_in_out_cycle PASSED                      [ 80%]
+tests/test_timesheet.py::test_timesheet_contains_fio PASSED              [ 90%]
+tests/test_timesheet.py::test_all_timesheet_includes_employees PASSED    [100%]
+
+============================== 10 passed in 0.03s ==============================
