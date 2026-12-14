@@ -6,6 +6,8 @@ from src.ui.employees_window import EmployeesWindow
 from src.auth import login
 from src.ui.departments_window import DepartmentsWindow
 from src.ui.check_in_out_window import CheckInOutWindow
+from src.ui.timesheet_window import TimesheetWindow
+from src.storage import models
 
 BG_COLOR = "#2b2b2b"
 FG_COLOR = "#f2f2f2"
@@ -51,10 +53,12 @@ class MainWindow:
         EmployeesWindow(self.root)
 
     def on_all_timesheet(self) -> None:
-        messagebox.showinfo("В разработке", "Общий табель скоро появится.")
+        """Открывает общий табель всех сотрудников."""
+        TimesheetWindow(self.root, show_all=True)
 
     def on_my_timesheet(self) -> None:
-        messagebox.showinfo("В разработке", "Личный табель скоро появится.")
+        """Открывает личный табель текущего пользователя."""
+        TimesheetWindow(self.root, show_all=False) 
 
     def on_check_in_out(self) -> None:
         """Открывает окно отметки прихода и ухода."""

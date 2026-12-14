@@ -185,3 +185,42 @@ def get_open_mark(employee_id: int):
     ).fetchone()
     conn.close()
     return dict(row) if row else None
+def get_timesheet(employee_id: int) -> list:
+    """Возвращает записи табеля одного сотрудника."""
+    conn = get_connection()
+    rows = conn.execute(
+        """
+        SELECT m.*, e.full_name
+        FROM marks m
+        JOIN employees e ON e.id = m.employee_id
+        WHERE m.employee_id = ?
+        ORDER BY m.date DESC, m.id DESC
+        """,
+        (employee_id,),
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def get_all_timesheet() -> list:
+    """Возвращает записи табеля всех сотрудников."""
+    conn = get_connection()
+    rows = conn.execute(
+        """
+        SELECT m.*, e.full_name
+        FROM marks m
+        JOIN employees e ON e.id = m.employee_id
+        ORDER BY m.date DESC, m.id DESC
+        """
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def calc_hours(check_in: Optional[str], check_out: Optional[str]) -> Optional[float]:
+    """Считает отработанные часы между приходом и уходом."""
+    if not check_in or not check_out:
+        return None
+    fmt = "%Y-%m-%d %H:%M:%S"
+    delta = datetime.strptime(check_out, fmt) - datetime.strptime(check_in, fmt)
+    return round(delta.total_seconds() / 3600, 2)
