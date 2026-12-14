@@ -111,9 +111,21 @@ def find_user(username: str):
 # ---------- Отметки ----------
 
 def add_check_in(employee_id: int) -> int:
-    """Фиксирует приход сотрудника. Возвращает id отметки."""
+    """Фиксирует приход. Если незакрытая отметка уже есть,
+    новую не создаёт, а возвращает id существующей."""
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     conn = get_connection()
+    row = conn.execute(
+        """
+        SELECT id FROM marks
+        WHERE employee_id = ? AND check_out IS NULL
+        ORDER BY id DESC LIMIT 1
+        """,
+        (employee_id,),
+    ).fetchone()
+    if row:
+        conn.close()
+        return row["id"]
     cur = conn.execute(
         "INSERT INTO marks (employee_id, check_in, date) VALUES (?, ?, ?)",
         (employee_id, now, now[:10]),
