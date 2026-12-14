@@ -224,3 +224,24 @@ def calc_hours(check_in: Optional[str], check_out: Optional[str]) -> Optional[fl
     fmt = "%Y-%m-%d %H:%M:%S"
     delta = datetime.strptime(check_out, fmt) - datetime.strptime(check_in, fmt)
     return round(delta.total_seconds() / 3600, 2)
+def get_absences() -> list:
+    """Возвращает все отсутствия с ФИО сотрудника."""
+    conn = get_connection()
+    rows = conn.execute(
+        """
+        SELECT a.*, e.full_name
+        FROM absences a
+        JOIN employees e ON e.id = a.employee_id
+        ORDER BY a.date_from DESC
+        """
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in rows]
+
+
+def delete_absence(absence_id: int) -> None:
+    """Удаляет запись об отсутствии по id."""
+    conn = get_connection()
+    conn.execute("DELETE FROM absences WHERE id = ?", (absence_id,))
+    conn.commit()
+    conn.close()

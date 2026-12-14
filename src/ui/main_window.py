@@ -8,6 +8,7 @@ from src.ui.departments_window import DepartmentsWindow
 from src.ui.check_in_out_window import CheckInOutWindow
 from src.ui.timesheet_window import TimesheetWindow
 from src.storage import models
+from src.ui.absences_window import AbsencesWindow
 
 BG_COLOR = "#2b2b2b"
 FG_COLOR = "#f2f2f2"
@@ -37,6 +38,7 @@ class MainWindow:
             self._add_button("Сотрудники", self.on_employees)
             self._add_button("Табель (все сотрудники)", self.on_all_timesheet)
             self._add_button("Отделы", self.on_departments)
+            self._add_button("Отсутствия", self.on_absences)
         else:
             self._add_button("Мой табель", self.on_my_timesheet)
             self._add_button("Отметить приход/уход", self.on_check_in_out)
@@ -47,6 +49,10 @@ class MainWindow:
         tk.Button(
             self.root, text=text, width=28, command=command
         ).pack(pady=6)
+        
+    def on_absences(self) -> None:
+        """Открывает окно учёта отсутствий."""
+        AbsencesWindow(self.root)
 
     def on_employees(self) -> None:
         """Открывает окно управления сотрудниками."""
