@@ -1,0 +1,63 @@
+"""Модуль «Интерфейс»: главное окно приложения."""
+
+import tkinter as tk
+from tkinter import messagebox
+
+from src.auth import login
+
+BG_COLOR = "#2b2b2b"
+FG_COLOR = "#f2f2f2"
+
+
+class MainWindow:
+    """Главное окно: меню действий в зависимости от роли."""
+
+    def __init__(self) -> None:
+        self.root = tk.Tk()
+        self.root.title("Электронный табель")
+        self.root.geometry("520x360")
+        self.root.resizable(False, False)
+        self.root.configure(bg=BG_COLOR)
+
+        user = login.current_user
+        self.role = user["role"]
+        self.username = user["username"]
+
+        tk.Label(
+            self.root,
+            text=f"Вы вошли как: {self.username} ({self.role})",
+            font=("Helvetica", 12), fg=FG_COLOR, bg=BG_COLOR,
+        ).pack(pady=(16, 8))
+
+        if self.role == "admin":
+            self._add_button("Сотрудники", self.on_employees)
+            self._add_button("Табель (все сотрудники)", self.on_all_timesheet)
+        else:
+            self._add_button("Мой табель", self.on_my_timesheet)
+            self._add_button("Отметить приход/уход", self.on_check_in_out)
+
+        self._add_button("Выход", self.on_logout)
+
+    def _add_button(self, text: str, command) -> None:
+        tk.Button(
+            self.root, text=text, width=28, command=command
+        ).pack(pady=6)
+
+    def on_employees(self) -> None:
+        messagebox.showinfo("В разработке", "Раздел «Сотрудники» скоро появится.")
+
+    def on_all_timesheet(self) -> None:
+        messagebox.showinfo("В разработке", "Общий табель скоро появится.")
+
+    def on_my_timesheet(self) -> None:
+        messagebox.showinfo("В разработке", "Личный табель скоро появится.")
+
+    def on_check_in_out(self) -> None:
+        messagebox.showinfo("В разработке", "Отметка времени скоро появится.")
+
+    def on_logout(self) -> None:
+        login.current_user = None
+        self.root.destroy()
+
+    def run(self) -> None:
+        self.root.mainloop()

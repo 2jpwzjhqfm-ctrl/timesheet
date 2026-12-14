@@ -1,12 +1,15 @@
-"""Точка входа приложения «Электронный табель»."""
+"""Модуль «Главный модуль»: точка запуска приложения."""
 
-from src.storage.db import init_db
+from src.auth import login
 from src.ui.login_window import LoginWindow
+from src.ui.main_window import MainWindow
 
 
 def main() -> None:
-    init_db()
-    LoginWindow().run()
+    login_window = LoginWindow()
+    login_window.run()
+    if login.current_user is not None:
+        MainWindow().run()
 
 
 if __name__ == "__main__":
