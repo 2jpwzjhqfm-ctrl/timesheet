@@ -1,8 +1,6 @@
 """Модуль «Интерфейс»: окно входа в систему."""
-
 import tkinter as tk
 from tkinter import messagebox
-
 from src.auth import login
 
 # Цвета оформления (не зависят от системной темы)
@@ -21,7 +19,6 @@ class LoginWindow:
         self.root.geometry("360x220")
         self.root.resizable(False, False)
         self.root.configure(bg=BG_COLOR)
-
         tk.Label(
             self.root, text="Логин:",
             font=("Helvetica", 13), fg=FG_COLOR, bg=BG_COLOR,

@@ -49,7 +49,7 @@ class MainWindow:
         tk.Button(
             self.root, text=text, width=28, command=command
         ).pack(pady=6)
-        
+
     def on_absences(self) -> None:
         """Открывает окно учёта отсутствий."""
         AbsencesWindow(self.root)
@@ -64,7 +64,7 @@ class MainWindow:
 
     def on_my_timesheet(self) -> None:
         """Открывает личный табель текущего пользователя."""
-        TimesheetWindow(self.root, show_all=False) 
+        TimesheetWindow(self.root, show_all=False)
 
     def on_check_in_out(self) -> None:
         """Открывает окно отметки прихода и ухода."""

@@ -35,6 +35,7 @@ def delete_department(dept_id: int) -> None:
 
 # ---------- Сотрудники ----------
 
+
 def add_employee(full_name: str, position: str, department_id: Optional[int]) -> int:
     """Добавляет сотрудника, возвращает его id."""
     conn = get_connection()
@@ -85,6 +86,7 @@ def delete_employee(emp_id: int) -> None:
 
 # ---------- Пользователи ----------
 
+
 def add_user(username: str, password: str, role: str, employee_id: Optional[int]) -> int:
     """Создаёт учётную запись."""
     conn = get_connection()
@@ -109,6 +111,7 @@ def find_user(username: str):
 
 
 # ---------- Отметки ----------
+
 
 def add_check_in(employee_id: int) -> int:
     """Фиксирует приход. Если незакрытая отметка уже есть,
@@ -158,6 +161,7 @@ def add_check_out(employee_id: int) -> None:
 
 # ---------- Отсутствия ----------
 
+
 def add_absence(employee_id: int, date_from: str, date_to: str, reason: str) -> int:
     """Регистрирует отпуск или больничный."""
     conn = get_connection()
@@ -172,6 +176,8 @@ def add_absence(employee_id: int, date_from: str, date_to: str, reason: str) -> 
     absence_id = cur.lastrowid
     conn.close()
     return absence_id
+
+
 def get_employee_by_user(user: Optional[dict]):
     """Возвращает сотрудника, привязанного к учётной записи, или None."""
     if user is None or user.get("employee_id") is None:
@@ -197,6 +203,8 @@ def get_open_mark(employee_id: int):
     ).fetchone()
     conn.close()
     return dict(row) if row else None
+
+
 def get_timesheet(employee_id: int) -> list:
     """Возвращает записи табеля одного сотрудника."""
     conn = get_connection()
@@ -236,6 +244,8 @@ def calc_hours(check_in: Optional[str], check_out: Optional[str]) -> Optional[fl
     fmt = "%Y-%m-%d %H:%M:%S"
     delta = datetime.strptime(check_out, fmt) - datetime.strptime(check_in, fmt)
     return round(delta.total_seconds() / 3600, 2)
+
+
 def get_absences() -> list:
     """Возвращает все отсутствия с ФИО сотрудника."""
     conn = get_connection()
