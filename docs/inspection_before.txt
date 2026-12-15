@@ -1,0 +1,43 @@
+src/main.py:25:80: E501 line too long (83 > 79 characters)
+src/main.py:32:11: W292 no newline at end of file
+src/ui/absences_window.py:76:80: E501 line too long (80 > 79 characters)
+src/ui/absences_window.py:79:80: E501 line too long (82 > 79 characters)
+src/ui/absences_window.py:93:80: E501 line too long (86 > 79 characters)
+src/ui/absences_window.py:106:80: E501 line too long (81 > 79 characters)
+src/ui/absences_window.py:142:80: E501 line too long (84 > 79 characters)
+src/ui/absences_window.py:145:80: E501 line too long (80 > 79 characters)
+src/ui/absences_window.py:157:80: E501 line too long (81 > 79 characters)
+src/ui/check_in_out_window.py:73:80: E501 line too long (93 > 79 characters)
+src/ui/check_in_out_window.py:78:80: E501 line too long (80 > 79 characters)
+src/ui/departments_window.py:47:80: E501 line too long (80 > 79 characters)
+src/ui/departments_window.py:50:80: E501 line too long (82 > 79 characters)
+src/ui/departments_window.py:64:80: E501 line too long (81 > 79 characters)
+src/ui/departments_window.py:76:80: E501 line too long (84 > 79 characters)
+src/ui/departments_window.py:108:23: W292 no newline at end of file
+src/ui/employees_window.py:68:80: E501 line too long (80 > 79 characters)
+src/ui/employees_window.py:71:80: E501 line too long (82 > 79 characters)
+src/ui/employees_window.py:86:80: E501 line too long (81 > 79 characters)
+src/ui/employees_window.py:97:80: E501 line too long (81 > 79 characters)
+src/ui/employees_window.py:124:80: E501 line too long (84 > 79 characters)
+src/ui/employees_window.py:134:80: E501 line too long (80 > 79 characters)
+src/ui/login_window.py:73:29: W292 no newline at end of file
+src/ui/main_window.py:67:51: W291 trailing whitespace
+src/ui/main_window.py:82:29: W292 no newline at end of file
+src/ui/timesheet_window.py:72:80: E501 line too long (81 > 79 characters)
+src/ui/timesheet_window.py:84:80: E501 line too long (80 > 79 characters)
+src/ui/timesheet_window.py:90:69: W292 no newline at end of file
+src/auth/login.py:30:72: W292 no newline at end of file
+src/auth/password.py:21:31: W292 no newline at end of file
+src/storage/db.py:46:80: E501 line too long (80 > 79 characters)
+src/storage/db.py:52:80: E501 line too long (80 > 79 characters)
+src/storage/db.py:59:80: E501 line too long (85 > 79 characters)
+src/storage/db.py:67:80: E501 line too long (85 > 79 characters)
+src/storage/db.py:80:49: W292 no newline at end of file
+src/storage/models.py:38:80: E501 line too long (85 > 79 characters)
+src/storage/models.py:42:80: E501 line too long (86 > 79 characters)
+src/storage/models.py:88:80: E501 line too long (89 > 79 characters)
+src/storage/models.py:92:80: E501 line too long (88 > 79 characters)
+src/storage/models.py:161:80: E501 line too long (84 > 79 characters)
+
+Примечание: вывод сокращён до 40 первых строк (команда head -40).
+Общее количество замечаний первого прогона: 59 (команда pycodestyle src/ tests/ | wc -l).
